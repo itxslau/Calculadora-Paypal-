@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin | Actualizar Tasa PayPal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .admin-container {
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .admin-card {
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, #003087 0%, #009cde 100%);
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .admin-header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .admin-header p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .lock-icon {
+            background: rgba(255,255,255,0.2);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 2rem;
+        }
+
+        .admin-content {
+            padding: 30px;
+        }
+
+        .current-rate {
+            background: #f0f2f5;
+            border-radius: 24px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .current-rate-label {
+            font-size: 0.8rem;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .current-rate-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #003087;
+            margin: 10px 0;
+        }
+
+        .current-rate-date {
+            font-size: 0.75rem;
+            color: #6c757d;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            background: #f8f9fa;
+            border: 2px solid #e1e8ed;
+            border-radius: 28px;
+            padding: 4px 16px 4px 20px;
+            transition: all 0.3s;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: #003087;
+            box-shadow: 0 0 0 3px rgba(0,48,135,0.1);
+        }
+
+        .input-wrapper span {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-right: 8px;
+            color: #2c3e50;
+        }
+
+        .input-wrapper input {
+            flex: 1;
+            padding: 14px 0;
+            border: none;
+            background: transparent;
+            font-size: 1.2rem;
+            font-weight: 500;
+            outline: none;
+        }
+
+        .btn-update {
+            width: 100%;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-update:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(40,167,69,0.4);
+        }
+
+        .btn-update:active {
+            transform: translateY(0);
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 16px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .alert.success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+            display: block;
+        }
+
+        .alert.error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+            display: block;
+        }
+
+        .info-note {
+            background: #e7f3ff;
+            padding: 16px;
+            border-radius: 16px;
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #004085;
+        }
+
+        .info-note strong {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .footer {
+            padding: 20px;
+            text-align: center;
+            background: #f8f9fa;
+            font-size: 0.7rem;
+            color: #6c757d;
+            border-top: 1px solid #e9ecef;
+        }
+
+        @media (max-width: 480px) {
+            .admin-content {
+                padding: 20px;
+            }
+            .current-rate-value {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-card">
+            <div class="admin-header">
+                <div class="lock-icon">??</div>
+                <h1>Panel de Administración</h1>
+                <p>Actualiza la tasa de cambio PayPal ? Bolívares</p>
+            </div>
+
+            <div class="admin-content">
+                <div class="current-rate">
+                    <div class="current-rate-label">?? TASA ACTUAL</div>
+                    <div class="current-rate-value" id="currentRateDisplay">--,-- Bs</div>
+                    <div class="current-rate-date" id="currentRateDate">No actualizada</div>
+                </div>
+
+                <div class="input-group">
+                    <label>?? Nueva tasa (USD ? Bs)</label>
+                    <div class="input-wrapper">
+                        <span>Bs</span>
+                        <input type="number" id="newRate" step="0.01" placeholder="Ej: 45.50">
+                    </div>
+                    <small style="color: #6c757d; margin-top: 5px; display: block;">1 USD = X Bolívares</small>
+                </div>
+
+                <button class="btn-update" id="updateRateBtn">
+                    ?? Actualizar Tasa Ahora
+                </button>
+
+                <div id="alertMessage" class="alert"></div>
+
+                <div class="info-note">
+                    <strong>?? Instrucciones:</strong>
+                    • Esta tasa se guardará automáticamente<br>
+                    • Todos los usuarios que usen la calculadora verán esta tasa<br>
+                    • La comisión es de <strong>$1.20 USD</strong> fijos por transacción<br>
+                    • La tasa se mantendrá hasta que la actualices nuevamente
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>? Solo el administrador puede modificar la tasa</p>
+                <p style="margin-top: 5px;">La tasa se guarda localmente y se muestra en la página principal</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Elementos DOM
+        const currentRateDisplay = document.getElementById('currentRateDisplay');
+        const currentRateDate = document.getElementById('currentRateDate');
+        const newRateInput = document.getElementById('newRate');
+        const updateBtn = document.getElementById('updateRateBtn');
+        const alertMessage = document.getElementById('alertMessage');
+
+        // Función para obtener la tasa actual
+        function getCurrentRate() {
+            const stored = localStorage.getItem('paypal_rate');
+            const storedDate = localStorage.getItem('paypal_rate_date');
+            
+            if (stored && !isNaN(parseFloat(stored))) {
+                const rate = parseFloat(stored);
+                currentRateDisplay.innerHTML = `${formatNumber(rate, 2)} Bs`;
+                
+                if (storedDate) {
+                    const date = new Date(storedDate);
+                    currentRateDate.innerHTML = `?? Última actualización: ${date.toLocaleString('es-VE')}`;
+                } else {
+                    currentRateDate.innerHTML = `?? Actualizada manualmente`;
+                }
+                return rate;
+            } else {
+                currentRateDisplay.innerHTML = `40.50 Bs (por defecto)`;
+                currentRateDate.innerHTML = `?? Nunca actualizada`;
+                return null;
+            }
+        }
+
+        // Formatear número
+        function formatNumber(value, decimals = 2) {
+            if (isNaN(value)) return '0.00';
+            return value.toLocaleString('es-VE', {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            });
+        }
+
+        // Mostrar mensaje de alerta
+        function showAlert(message, type) {
+            alertMessage.textContent = message;
+            alertMessage.className = `alert ${type}`;
+            setTimeout(() => {
+                alertMessage.style.display = 'none';
+                alertMessage.className = 'alert';
+            }, 4000);
+        }
+
+        // Actualizar la tasa
+        function updateRate() {
+            let newRate = parseFloat(newRateInput.value);
+            
+            if (isNaN(newRate) || newRate <= 0) {
+                showAlert('? Por favor, ingresa una tasa válida mayor a 0', 'error');
+                return;
+            }
+            
+            if (newRate < 1) {
+                showAlert('?? La tasa es demasiado baja. Verifica el valor ingresado', 'error');
+                return;
+            }
+            
+            // Guardar en localStorage
+            localStorage.setItem('paypal_rate', newRate.toString());
+            localStorage.setItem('paypal_rate_date', new Date().toISOString());
+            
+            // Actualizar display
+            currentRateDisplay.innerHTML = `${formatNumber(newRate, 2)} Bs`;
+            const now = new Date();
+            currentRateDate.innerHTML = `?? Última actualización: ${now.toLocaleString('es-VE')}`;
+            
+            showAlert(`? Tasa actualizada correctamente: 1 USD = ${formatNumber(newRate, 2)} Bs`, 'success');
+            
+            // Limpiar input
+            newRateInput.value = '';
+            
+            // Disparar evento para que la página principal se actualice si está abierta
+            window.dispatchEvent(new StorageEvent('storage', {
+                key: 'paypal_rate',
+                newValue: newRate.toString()
+            }));
+        }
+
+        // Event listener
+        updateBtn.addEventListener('click', updateRate);
+        
+        // También permitir Enter en el input
+        newRateInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                updateRate();
+            }
+        });
+        
+        // Inicializar
+        getCurrentRate();
+    </script>
+</body>
+</html>

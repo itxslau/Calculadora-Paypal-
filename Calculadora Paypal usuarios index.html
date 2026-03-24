@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Calculadora Oficial PayPal ? Bolívares | Comisión $1.20</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 550px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Tarjeta principal */
+        .card {
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        /* Encabezado */
+        .header {
+            background: linear-gradient(135deg, #003087 0%, #009cde 100%);
+            padding: 30px 25px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .paypal-icon {
+            background: #ffc439;
+            color: #003087;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-top: 12px;
+            font-weight: 500;
+        }
+
+        /* Contenido */
+        .content {
+            padding: 30px;
+        }
+
+        /* Selector de modo */
+        .mode-selector {
+            display: flex;
+            gap: 12px;
+            background: #f0f2f5;
+            padding: 6px;
+            border-radius: 60px;
+            margin-bottom: 28px;
+        }
+
+        .mode-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #5a6e7c;
+        }
+
+        .mode-btn.active {
+            background: white;
+            color: #003087;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Campos de entrada */
+        .input-group {
+            margin-bottom: 24px;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-size: 0.9rem;
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            background: #f8f9fa;
+            border: 2px solid #e1e8ed;
+            border-radius: 28px;
+            padding: 4px 16px 4px 20px;
+            transition: all 0.3s;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: #003087;
+            box-shadow: 0 0 0 3px rgba(0,48,135,0.1);
+        }
+
+        .currency-symbol {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-right: 8px;
+        }
+
+        .input-wrapper input {
+            flex: 1;
+            padding: 14px 0;
+            border: none;
+            background: transparent;
+            font-size: 1.2rem;
+            font-weight: 500;
+            outline: none;
+        }
+
+        .input-wrapper input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        /* Información de tasa */
+        .rate-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 20px;
+            padding: 16px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .rate-label {
+            font-size: 0.8rem;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .rate-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #003087;
+            margin-top: 5px;
+        }
+
+        .rate-date {
+            font-size: 0.7rem;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+
+        /* Comisión */
+        .commission-box {
+            background: #fff9e6;
+            border-radius: 20px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+        }
+
+        /* Resultado */
+        .result-box {
+            background: linear-gradient(135deg, #003087 0%, #009cde 100%);
+            border-radius: 28px;
+            padding: 24px;
+            color: white;
+            text-align: center;
+            margin: 24px 0 16px;
+        }
+
+        .result-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.8;
+        }
+
+        .result-amount {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 12px 0;
+            word-break: break-word;
+        }
+
+        .result-detail {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 12px;
+            margin-top: 8px;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #6c757d;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .update-info {
+            font-size: 0.7rem;
+            color: #28a745;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 480px) {
+            .content {
+                padding: 20px;
+            }
+            .result-amount {
+                font-size: 1.8rem;
+            }
+            .rate-value {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <h1>
+                    <span>PayPal</span>
+                    <span>?</span>
+                    <span>Bolívares</span>
+                </h1>
+                <p>Conversor oficial con comisión fija</p>
+                <div class="badge">?? Comisión: $1.20 USD por transacción</div>
+            </div>
+
+            <div class="content">
+                <!-- Selector de modo -->
+                <div class="mode-selector">
+                    <button class="mode-btn active" id="modePaypalToVes">?? PayPal ? Bs</button>
+                    <button class="mode-btn" id="modeVesToPaypal">???? Bs ? PayPal</button>
+                </div>
+
+                <!-- Campo de monto -->
+                <div class="input-group" id="amountGroup">
+                    <label id="amountLabel">?? Monto a enviar (USD)</label>
+                    <div class="input-wrapper">
+                        <span class="currency-symbol" id="amountSymbol">$</span>
+                        <input type="number" id="amount" step="any" placeholder="0.00" value="50.00">
+                    </div>
+                </div>
+
+                <!-- Tasa actual -->
+                <div class="rate-card">
+                    <div class="rate-label">?? TASA DEL DÍA</div>
+                    <div class="rate-value" id="rateDisplay">1 USD = --,-- Bs</div>
+                    <div class="rate-date" id="rateDate">Actualizando...</div>
+                </div>
+
+                <!-- Comisión -->
+                <div class="commission-box">
+                    <span>?? Comisión por transacción</span>
+                    <strong style="color: #856404;">$1.20 USD</strong>
+                </div>
+
+                <!-- Resultado -->
+                <div class="result-box">
+                    <div class="result-label" id="resultLabel">RECIBES APROXIMADAMENTE</div>
+                    <div class="result-amount" id="resultAmount">0,00 Bs</div>
+                    <div class="result-detail" id="resultDetail">Después de aplicar comisión de $1.20</div>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>?? Tasa actualizada por el administrador • Comisión fija $1.20 USD</p>
+                <div class="update-info" id="updateInfo"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Constantes
+        const FEE_USD = 1.20;
+        
+        // Elementos DOM
+        const modePaypalToVes = document.getElementById('modePaypalToVes');
+        const modeVesToPaypal = document.getElementById('modeVesToPaypal');
+        const amountInput = document.getElementById('amount');
+        const amountLabel = document.getElementById('amountLabel');
+        const amountSymbol = document.getElementById('amountSymbol');
+        const rateDisplay = document.getElementById('rateDisplay');
+        const rateDateSpan = document.getElementById('rateDate');
+        const resultLabel = document.getElementById('resultLabel');
+        const resultAmount = document.getElementById('resultAmount');
+        const resultDetail = document.getElementById('resultDetail');
+        const updateInfo = document.getElementById('updateInfo');
+
+        // Estado
+        let isPaypalToVes = true;
+        let currentRate = null;
+        let lastUpdate = null;
+
+        // Función para obtener la tasa guardada
+        function getStoredRate() {
+            const stored = localStorage.getItem('paypal_rate');
+            const storedDate = localStorage.getItem('paypal_rate_date');
+            
+            if (stored && !isNaN(parseFloat(stored))) {
+                currentRate = parseFloat(stored);
+                if (storedDate) {
+                    lastUpdate = new Date(storedDate);
+                }
+                return true;
+            }
+            return false;
+        }
+
+        // Función para guardar la tasa (solo para admin, pero la página la lee)
+        function displayRateInfo() {
+            if (currentRate) {
+                rateDisplay.innerHTML = `1 USD = ${formatNumber(currentRate, 2)} Bs`;
+                if (lastUpdate) {
+                    const fechaFormateada = lastUpdate.toLocaleString('es-VE', {
+                        day: '2-digit',
+                        month: '2-digit',
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                    rateDateSpan.innerHTML = `?? Actualizado: ${fechaFormateada}`;
+                    updateInfo.innerHTML = `? Tasa actualizada el ${fechaFormateada}`;
+                } else {
+                    rateDateSpan.innerHTML = `?? Tasa configurada manualmente`;
+                }
+            } else {
+                // Tasa por defecto si no hay nada guardado
+                currentRate = 40.50;
+                rateDisplay.innerHTML = `1 USD = ${formatNumber(currentRate, 2)} Bs (tasa por defecto)`;
+                rateDateSpan.innerHTML = `?? Esperando actualización del administrador`;
+                updateInfo.innerHTML = `? El administrador actualizará la tasa pronto`;
+            }
+        }
+
+        // Formatear número
+        function formatNumber(value, decimals = 2) {
+            if (isNaN(value)) return '0.00';
+            return value.toLocaleString('es-VE', {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            });
+        }
+
+        // Calcular y actualizar resultados
+        function calculateAndUpdate() {
+            if (!currentRate) {
+                resultAmount.innerHTML = "? Cargando tasa...";
+                resultDetail.innerHTML = "Esperando configuración del administrador";
+                return;
+            }
+
+            let rawAmount = parseFloat(amountInput.value);
+            if (isNaN(rawAmount)) rawAmount = 0;
+            rawAmount = Math.max(0, rawAmount);
+
+            let resultValue = 0;
+            let detailMessage = "";
+
+            if (isPaypalToVes) {
+                // PayPal ? Bolívares: se descuenta comisión del monto en USD
+                let amountAfterFee = rawAmount - FEE_USD;
+                if (amountAfterFee < 0) {
+                    amountAfterFee = 0;
+                    resultValue = 0;
+                    detailMessage = `?? El monto ($${formatNumber(rawAmount)}) es menor que la comisión de $${FEE_USD}. No es posible realizar la transacción.`;
+                } else {
+                    resultValue = amountAfterFee * currentRate;
+                    detailMessage = `?? Se descuentan $${FEE_USD} de comisión. Monto neto: $${formatNumber(amountAfterFee)} ? Convertido a Bs.`;
+                }
+                resultLabel.innerHTML = "???? RECIBES EN BOLÍVARES";
+                
+                if (rawAmount < FEE_USD && rawAmount > 0) {
+                    resultAmount.innerHTML = "?? MONTO INSUFICIENTE";
+                    resultDetail.innerHTML = detailMessage;
+                } else if (rawAmount === 0) {
+                    resultAmount.innerHTML = "0,00 Bs";
+                    resultDetail.innerHTML = "Ingresa un monto en USD para convertir";
+                } else {
+                    resultAmount.innerHTML = `${formatNumber(resultValue, 2)} Bs`;
+                    resultDetail.innerHTML = detailMessage;
+                }
+            } else {
+                // Bolívares ? PayPal: se calcula cuánto USD llega después de comisión
+                let grossUSD = rawAmount / currentRate;
+                let netUSD = grossUSD - FEE_USD;
+                
+                if (netUSD < 0) {
+                    netUSD = 0;
+                    detailMessage = `?? El monto en Bs (${formatNumber(rawAmount)}) equivale a $${formatNumber(grossUSD)} brutos. La comisión de $${FEE_USD} supera este valor.`;
+                    resultValue = 0;
+                } else {
+                    resultValue = netUSD;
+                    detailMessage = `?? Conversión bruta: ${formatNumber(rawAmount)} Bs ? $${formatNumber(grossUSD)}. Se descuentan $${FEE_USD} de comisión. Neto a recibir.`;
+                }
+                resultLabel.innerHTML = "?? RECIBES EN PAYPAL (USD)";
+                
+                if (grossUSD <= FEE_USD && rawAmount > 0) {
+                    resultAmount.innerHTML = "?? NO ALCANZA PARA COMISIÓN";
+                    resultDetail.innerHTML = detailMessage;
+                } else if (rawAmount === 0) {
+                    resultAmount.innerHTML = "$ 0,00";
+                    resultDetail.innerHTML = "Ingresa un monto en Bolívares para convertir";
+                } else {
+                    resultAmount.innerHTML = `$ ${formatNumber(resultValue, 2)}`;
+                    resultDetail.innerHTML = detailMessage;
+                }
+            }
+        }
+
+        // Actualizar interfaz según modo
+        function updateUIMode() {
+            if (isPaypalToVes) {
+                amountLabel.innerHTML = "?? Monto a enviar (USD desde PayPal)";
+                amountSymbol.innerHTML = "$";
+                amountInput.placeholder = "0.00 USD";
+            } else {
+                amountLabel.innerHTML = "?? Monto a enviar (Bolívares)";
+                amountSymbol.innerHTML = "Bs";
+                amountInput.placeholder = "0.00 Bs";
+            }
+            calculateAndUpdate();
+        }
+
+        // Cambiar modo
+        function setActiveMode(mode) {
+            if (mode === 'paypalToVes') {
+                isPaypalToVes = true;
+                modePaypalToVes.classList.add('active');
+                modeVesToPaypal.classList.remove('active');
+            } else {
+                isPaypalToVes = false;
+                modeVesToPaypal.classList.add('active');
+                modePaypalToVes.classList.remove('active');
+            }
+            updateUIMode();
+        }
+
+        // Escuchar cambios en el almacenamiento (para actualizar en tiempo real si el admin cambia la tasa)
+        function listenForRateChanges() {
+            window.addEventListener('storage', (e) => {
+                if (e.key === 'paypal_rate' || e.key === 'paypal_rate_date') {
+                    getStoredRate();
+                    displayRateInfo();
+                    calculateAndUpdate();
+                    
+                    // Mostrar notificación visual sutil
+                    updateInfo.innerHTML = `?? Tasa actualizada por el administrador`;
+                    setTimeout(() => {
+                        if (lastUpdate) {
+                            const fecha = lastUpdate.toLocaleString('es-VE');
+                            updateInfo.innerHTML = `? Tasa actualizada el ${fecha}`;
+                        }
+                    }, 3000);
+                }
+            });
+        }
+
+        // Inicialización
+        function init() {
+            getStoredRate();
+            displayRateInfo();
+            listenForRateChanges();
+            
+            // Configurar eventos
+            amountInput.addEventListener('input', () => {
+                let val = amountInput.value.trim();
+                if (val === '') val = '0';
+                let num = parseFloat(val);
+                if (isNaN(num)) amountInput.value = 0;
+                else if (num < 0) amountInput.value = 0;
+                calculateAndUpdate();
+            });
+            
+            modePaypalToVes.addEventListener('click', () => setActiveMode('paypalToVes'));
+            modeVesToPaypal.addEventListener('click', () => setActiveMode('vesToPaypal'));
+            
+            // Si no hay tasa guardada, establecer una por defecto
+            if (!currentRate) {
+                currentRate = 40.50;
+            }
+            
+            calculateAndUpdate();
+        }
+
+        init();
+    </script>
+</body>
+</html>
